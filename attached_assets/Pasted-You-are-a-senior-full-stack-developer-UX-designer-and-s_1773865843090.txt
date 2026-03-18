@@ -1,0 +1,234 @@
+You are a senior full-stack developer, UX designer, and social media growth strategist.
+
+Your task is to design and build a modern, intelligent web-based tool called:
+
+"Facebook Post Performance Analyzer & Predictor"
+
+This tool is designed to help content creators evaluate and predict how well their posts will perform on Facebook before publishing.
+
+---
+
+## 🎯 CORE OBJECTIVE
+
+The system should:
+
+* Analyze a drafted Facebook post
+* Score its potential performance
+* Provide actionable improvement suggestions
+* Simulate how the post will appear in a real Facebook feed
+* Help users consistently create high-performing content
+
+---
+
+## 👤 USER FLOW
+
+1. Admin (Content Creator) logs into a dashboard on desktop
+2. Inputs a Facebook post:
+
+   * Text content
+   * Optional image/video
+3. Clicks "Analyze Post"
+4. System evaluates and returns:
+
+   * Performance score
+   * Breakdown of metrics
+   * Suggestions for improvement
+5. User can preview post in a mobile-style Facebook feed UI
+6. User edits and re-tests until satisfied
+
+---
+
+## 🧩 CORE FEATURES
+
+### 1. Post Input Section
+
+* Text area for post content
+* Upload option for media (image/video)
+* Post type selector:
+
+  * Text
+  * Story
+  * Carousel
+  * Video
+
+---
+
+### 2. Analysis Engine
+
+Create a scoring system based on the following factors:
+
+#### A. Hook Strength (1–10)
+
+* Analyze first sentence
+* Detect curiosity, boldness, emotional trigger
+
+#### B. Emotional Impact (1–10)
+
+* Detect emotions: inspiration, curiosity, conviction, relatability
+
+#### C. Clarity (1–10)
+
+* Measure readability and simplicity
+* Avoid complexity and confusion
+
+#### D. Value Score (1–10)
+
+* Does the post teach, inspire, or provide insight?
+
+#### E. Engagement Potential (1–10)
+
+* Detect:
+
+  * Questions
+  * Calls-to-action
+  * Share triggers
+
+#### F. Audience Relevance (1–10)
+
+* Based on defined niche (faith, growth, purpose-driven content)
+
+---
+
+### 3. Format Multiplier
+
+Apply weights:
+
+* Text → x1
+* Story → x1.5
+* Carousel → x2
+* Video → x2.5
+
+---
+
+### 4. Final Score Calculation
+
+Total Score = (Hook + Emotion + Clarity + Value + Engagement + Relevance) × Format Multiplier
+
+---
+
+### 5. Performance Prediction
+
+Based on score:
+
+* 80+ → High Viral Potential
+* 60–80 → Strong Performance
+* 40–60 → متوسط (Average)
+* Below 40 → Weak Post
+
+---
+
+### 6. AI Suggestions Engine
+
+Generate improvement suggestions such as:
+
+* “Your hook is weak. Try adding curiosity or a bold statement.”
+* “This post lacks emotional depth. Add a personal story.”
+* “Include a question to increase engagement.”
+
+---
+
+### 7. Facebook Feed Preview Mode
+
+Create a mobile UI simulation similar to Facebook:
+
+* Profile name + image
+* Post content display
+* Reaction icons (like, comment, share)
+* Scrollable feed experience
+
+---
+
+### 8. Analytics Memory System
+
+Store previous posts and track:
+
+* Predicted Score
+* Actual Performance (manual input from Facebook Insights)
+
+Over time:
+
+* Improve prediction accuracy
+* Show trends and learning insights
+
+---
+
+### 9. Advanced Metrics (Unique Features)
+
+Include:
+
+* Scroll-Stopping Probability (%)
+* Shareability Score
+* Emotional Weight Index
+* Simplicity Score
+* Spiritual Impact Score (for faith-based audience)
+
+---
+
+## 🎨 UI/UX REQUIREMENTS
+
+* Clean, modern dashboard
+* Card-based layout
+* Smooth animations
+* Mobile-responsive design
+* Dark/light mode option
+* Highlight key scores visually (progress bars, charts)
+
+---
+
+## 🛠️ TECH STACK (if coding)
+
+Frontend:
+
+* React + Tailwind CSS
+
+Backend:
+
+* Node.js or Firebase
+
+AI Integration:
+
+* Use NLP to analyze text
+* Detect sentiment, readability, emotional tone
+
+Database:
+
+* Store posts, scores, analytics history
+
+---
+
+## 🔥 BONUS FEATURES
+
+* “Rewrite My Post” AI button
+* Hook generator tool
+* Viral post templates
+* A/B testing comparison between two posts
+* Export report as PDF
+
+---
+
+## 📦 OUTPUT EXPECTATION
+
+Provide:
+
+1. Full UI structure (components/pages)
+2. Backend logic for scoring system
+3. AI prompt logic for analysis
+4. Sample dataset for testing
+5. Step-by-step explanation of how the system works
+6. Optional deployment guide
+
+---
+
+## 🧠 MINDSET
+
+This tool should feel like:
+
+* A content strategist
+* A social media expert
+* A growth coach
+
+Not just a calculator.
+
+It must guide the user toward creating powerful, high-performing, meaningful content.
+
+---

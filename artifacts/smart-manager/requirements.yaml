@@ -1,0 +1,21 @@
+packages:
+  "framer-motion": "For beautiful fluid animations, page transitions, and radial progress bars"
+  "recharts": "For rendering data visualizations on the history dashboard"
+  "date-fns": "For elegant date formatting across the application"
+  "clsx": "Utility for constructing className strings conditionally"
+  "tailwind-merge": "Utility for merging tailwind classes without style conflicts"
+  "@radix-ui/react-slot": "Required for proper shadcn UI component composition"
+  "lucide-react": "Comprehensive iconography throughout the interface"
+
+images:
+  - path: "artifacts/smart-manager/public/images/empty-state.png"
+    description: "Minimalist 3D render of a floating transparent glass clipboard with a glowing indigo checkmark inside, sitting on a pristine white pedestal, soft studio lighting, premium aesthetic"
+    aspect_ratio: "1:1"
+  - path: "artifacts/smart-manager/public/images/auth-bg.png"
+    description: "Abstract gradient mesh background in deep navy blue, indigo, and subtle violet with soft diffused light leaks, modern, clean, and highly professional"
+    aspect_ratio: "16:9"
+
+notes:
+  - Using generated Orval React Query hooks from @workspace/api-client-react
+  - Inferring dark mode support via Tailwind's 'dark' class convention
+  - Using custom SVG components paired with framer-motion for complex data visualizations

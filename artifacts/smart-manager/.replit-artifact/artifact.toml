@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Smart Manager"
+version = "1.0.0"
+id = "artifacts/smart-manager"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+localPort = 26221
+name = "web"
+paths = ["/"]
+
+[services.development]
+run = "pnpm --filter @workspace/smart-manager run dev"
+
+[services.env]
+PORT = "26221"
+BASE_PATH = "/"
+
+[services.production]
+build = ["pnpm", "--filter", "@workspace/smart-manager", "run", "build"]
+publicDir = "artifacts/smart-manager/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"

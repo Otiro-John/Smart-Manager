@@ -1,15 +1,18 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Smart Manager - Facebook Post Performance Analyzer API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: posts
+    description: Post analysis operations
+  - name: history
+    description: Analytics history operations
 paths:
   /healthz:
     get:
@@ -24,6 +27,154 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /posts/analyze:
+    post:
+      operationId: analyzePost
+      tags: [posts]
+      summary: Analyze a Facebook post
+      description: Scores a post across multiple dimensions and returns improvement suggestions
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AnalyzePostRequest"
+      responses:
+        "200":
+          description: Analysis result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PostAnalysisResult"
+
+  /posts/history:
+    get:
+      operationId: getPostHistory
+      tags: [history]
+      summary: Get post analytics history
+      responses:
+        "200":
+          description: List of historical posts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/HistoricalPost"
+    post:
+      operationId: savePostResult
+      tags: [history]
+      summary: Save a post analysis result to history
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SavePostRequest"
+      responses:
+        "201":
+          description: Saved post
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HistoricalPost"
+
+  /posts/history/{id}:
+    patch:
+      operationId: updateActualPerformance
+      tags: [history]
+      summary: Update actual performance data for a saved post
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ActualPerformanceUpdate"
+      responses:
+        "200":
+          description: Updated post
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HistoricalPost"
+    delete:
+      operationId: deletePostHistory
+      tags: [history]
+      summary: Delete a historical post entry
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /posts/rewrite:
+    post:
+      operationId: rewritePost
+      tags: [posts]
+      summary: Rewrite a post for better performance
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RewritePostRequest"
+      responses:
+        "200":
+          description: Rewritten post
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RewritePostResult"
+
+  /posts/generate-hook:
+    post:
+      operationId: generateHook
+      tags: [posts]
+      summary: Generate a strong hook for a post
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GenerateHookRequest"
+      responses:
+        "200":
+          description: Generated hooks
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GenerateHookResult"
+
+  /posts/compare:
+    post:
+      operationId: comparePosts
+      tags: [posts]
+      summary: Compare two post versions (A/B test)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ComparePostsRequest"
+      responses:
+        "200":
+          description: Comparison result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ComparePostsResult"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +185,236 @@ components:
       required:
         - status
 
+    AnalyzePostRequest:
+      type: object
+      properties:
+        content:
+          type: string
+          description: Post text content
+        postType:
+          type: string
+          enum: [text, story, carousel, video]
+        hasMedia:
+          type: boolean
+          description: Whether the post includes an image or video
+        niche:
+          type: string
+          description: Audience niche (e.g. faith, business, fitness)
+      required:
+        - content
+        - postType
+
+    PostAnalysisResult:
+      type: object
+      properties:
+        hookStrength:
+          type: number
+        emotionalImpact:
+          type: number
+        clarity:
+          type: number
+        valueScore:
+          type: number
+        engagementPotential:
+          type: number
+        audienceRelevance:
+          type: number
+        formatMultiplier:
+          type: number
+        totalScore:
+          type: number
+        performancePrediction:
+          type: string
+          enum: [viral, strong, average, weak]
+        scrollStopProbability:
+          type: number
+        shareabilityScore:
+          type: number
+        emotionalWeightIndex:
+          type: number
+        simplicityScore:
+          type: number
+        spiritualImpactScore:
+          type: number
+        suggestions:
+          type: array
+          items:
+            type: string
+        strengths:
+          type: array
+          items:
+            type: string
+      required:
+        - hookStrength
+        - emotionalImpact
+        - clarity
+        - valueScore
+        - engagementPotential
+        - audienceRelevance
+        - formatMultiplier
+        - totalScore
+        - performancePrediction
+        - scrollStopProbability
+        - shareabilityScore
+        - emotionalWeightIndex
+        - simplicityScore
+        - spiritualImpactScore
+        - suggestions
+        - strengths
+
+    SavePostRequest:
+      type: object
+      properties:
+        content:
+          type: string
+        postType:
+          type: string
+          enum: [text, story, carousel, video]
+        analysisResult:
+          $ref: "#/components/schemas/PostAnalysisResult"
+        title:
+          type: string
+      required:
+        - content
+        - postType
+        - analysisResult
+
+    ActualPerformanceUpdate:
+      type: object
+      properties:
+        actualReach:
+          type: integer
+        actualLikes:
+          type: integer
+        actualComments:
+          type: integer
+        actualShares:
+          type: integer
+        actualEngagementRate:
+          type: number
+      required: []
+
+    HistoricalPost:
+      type: object
+      properties:
+        id:
+          type: integer
+        content:
+          type: string
+        postType:
+          type: string
+          enum: [text, story, carousel, video]
+        title:
+          type: string
+        predictedScore:
+          type: number
+        performancePrediction:
+          type: string
+          enum: [viral, strong, average, weak]
+        actualReach:
+          type: integer
+          nullable: true
+        actualLikes:
+          type: integer
+          nullable: true
+        actualComments:
+          type: integer
+          nullable: true
+        actualShares:
+          type: integer
+          nullable: true
+        actualEngagementRate:
+          type: number
+          nullable: true
+        analysisResult:
+          $ref: "#/components/schemas/PostAnalysisResult"
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - content
+        - postType
+        - predictedScore
+        - performancePrediction
+        - analysisResult
+        - createdAt
+
+    RewritePostRequest:
+      type: object
+      properties:
+        content:
+          type: string
+        postType:
+          type: string
+          enum: [text, story, carousel, video]
+        analysisResult:
+          $ref: "#/components/schemas/PostAnalysisResult"
+      required:
+        - content
+        - postType
+
+    RewritePostResult:
+      type: object
+      properties:
+        rewrittenContent:
+          type: string
+        improvements:
+          type: array
+          items:
+            type: string
+      required:
+        - rewrittenContent
+        - improvements
+
+    GenerateHookRequest:
+      type: object
+      properties:
+        topic:
+          type: string
+        postType:
+          type: string
+          enum: [text, story, carousel, video]
+        niche:
+          type: string
+      required:
+        - topic
+
+    GenerateHookResult:
+      type: object
+      properties:
+        hooks:
+          type: array
+          items:
+            type: string
+      required:
+        - hooks
+
+    ComparePostsRequest:
+      type: object
+      properties:
+        postA:
+          $ref: "#/components/schemas/AnalyzePostRequest"
+        postB:
+          $ref: "#/components/schemas/AnalyzePostRequest"
+      required:
+        - postA
+        - postB
+
+    ComparePostsResult:
+      type: object
+      properties:
+        resultA:
+          $ref: "#/components/schemas/PostAnalysisResult"
+        resultB:
+          $ref: "#/components/schemas/PostAnalysisResult"
+        winner:
+          type: string
+          enum: [A, B, tie]
+        winnerReason:
+          type: string
+      required:
+        - resultA
+        - resultB
+        - winner
+        - winnerReason
