@@ -11,6 +11,7 @@ export type SavePostRequestPostType =
 
 export const SavePostRequestPostType = {
   text: "text",
+  image: "image",
   story: "story",
   carousel: "carousel",
   video: "video",

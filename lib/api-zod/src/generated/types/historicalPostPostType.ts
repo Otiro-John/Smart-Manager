@@ -11,6 +11,7 @@ export type HistoricalPostPostType =
 
 export const HistoricalPostPostType = {
   text: "text",
+  image: "image",
   story: "story",
   carousel: "carousel",
   video: "video",

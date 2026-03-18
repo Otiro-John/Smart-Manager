@@ -11,6 +11,7 @@ export type RewritePostRequestPostType =
 
 export const RewritePostRequestPostType = {
   text: "text",
+  image: "image",
   story: "story",
   carousel: "carousel",
   video: "video",

@@ -193,7 +193,7 @@ components:
           description: Post text content
         postType:
           type: string
-          enum: [text, story, carousel, video]
+          enum: [text, image, story, carousel, video]
         hasMedia:
           type: boolean
           description: Whether the post includes an image or video
@@ -269,7 +269,7 @@ components:
           type: string
         postType:
           type: string
-          enum: [text, story, carousel, video]
+          enum: [text, image, story, carousel, video]
         analysisResult:
           $ref: "#/components/schemas/PostAnalysisResult"
         title:
@@ -303,7 +303,7 @@ components:
           type: string
         postType:
           type: string
-          enum: [text, story, carousel, video]
+          enum: [text, image, story, carousel, video]
         title:
           type: string
         predictedScore:
@@ -347,7 +347,7 @@ components:
           type: string
         postType:
           type: string
-          enum: [text, story, carousel, video]
+          enum: [text, image, story, carousel, video]
         analysisResult:
           $ref: "#/components/schemas/PostAnalysisResult"
       required:
@@ -374,7 +374,7 @@ components:
           type: string
         postType:
           type: string
-          enum: [text, story, carousel, video]
+          enum: [text, image, story, carousel, video]
         niche:
           type: string
       required:

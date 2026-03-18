@@ -11,6 +11,7 @@ export type GenerateHookRequestPostType =
 
 export const GenerateHookRequestPostType = {
   text: "text",
+  image: "image",
   story: "story",
   carousel: "carousel",
   video: "video",

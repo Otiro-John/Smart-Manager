@@ -21,7 +21,7 @@ export const HealthCheckResponse = zod.object({
  */
 export const AnalyzePostBody = zod.object({
   content: zod.string().describe("Post text content"),
-  postType: zod.enum(["text", "story", "carousel", "video"]),
+  postType: zod.enum(["text", "image", "story", "carousel", "video"]),
   hasMedia: zod
     .boolean()
     .optional()
@@ -57,7 +57,7 @@ export const AnalyzePostResponse = zod.object({
 export const GetPostHistoryResponseItem = zod.object({
   id: zod.number(),
   content: zod.string(),
-  postType: zod.enum(["text", "story", "carousel", "video"]),
+  postType: zod.enum(["text", "image", "story", "carousel", "video"]),
   title: zod.string().optional(),
   predictedScore: zod.number(),
   performancePrediction: zod.enum(["viral", "strong", "average", "weak"]),
@@ -93,7 +93,7 @@ export const GetPostHistoryResponse = zod.array(GetPostHistoryResponseItem);
  */
 export const SavePostResultBody = zod.object({
   content: zod.string(),
-  postType: zod.enum(["text", "story", "carousel", "video"]),
+  postType: zod.enum(["text", "image", "story", "carousel", "video"]),
   analysisResult: zod.object({
     hookStrength: zod.number(),
     emotionalImpact: zod.number(),
@@ -133,7 +133,7 @@ export const UpdateActualPerformanceBody = zod.object({
 export const UpdateActualPerformanceResponse = zod.object({
   id: zod.number(),
   content: zod.string(),
-  postType: zod.enum(["text", "story", "carousel", "video"]),
+  postType: zod.enum(["text", "image", "story", "carousel", "video"]),
   title: zod.string().optional(),
   predictedScore: zod.number(),
   performancePrediction: zod.enum(["viral", "strong", "average", "weak"]),
@@ -175,7 +175,7 @@ export const DeletePostHistoryParams = zod.object({
  */
 export const RewritePostBody = zod.object({
   content: zod.string(),
-  postType: zod.enum(["text", "story", "carousel", "video"]),
+  postType: zod.enum(["text", "image", "story", "carousel", "video"]),
   analysisResult: zod
     .object({
       hookStrength: zod.number(),
@@ -208,7 +208,9 @@ export const RewritePostResponse = zod.object({
  */
 export const GenerateHookBody = zod.object({
   topic: zod.string(),
-  postType: zod.enum(["text", "story", "carousel", "video"]).optional(),
+  postType: zod
+    .enum(["text", "image", "story", "carousel", "video"])
+    .optional(),
   niche: zod.string().optional(),
 });
 
@@ -222,7 +224,7 @@ export const GenerateHookResponse = zod.object({
 export const ComparePostsBody = zod.object({
   postA: zod.object({
     content: zod.string().describe("Post text content"),
-    postType: zod.enum(["text", "story", "carousel", "video"]),
+    postType: zod.enum(["text", "image", "story", "carousel", "video"]),
     hasMedia: zod
       .boolean()
       .optional()
@@ -234,7 +236,7 @@ export const ComparePostsBody = zod.object({
   }),
   postB: zod.object({
     content: zod.string().describe("Post text content"),
-    postType: zod.enum(["text", "story", "carousel", "video"]),
+    postType: zod.enum(["text", "image", "story", "carousel", "video"]),
     hasMedia: zod
       .boolean()
       .optional()

@@ -1,7 +1,8 @@
-export type PostType = "text" | "story" | "carousel" | "video";
+export type PostType = "text" | "image" | "story" | "carousel" | "video";
 
 const FORMAT_MULTIPLIERS: Record<PostType, number> = {
   text: 1,
+  image: 1.4,
   story: 1.5,
   carousel: 2,
   video: 2.5,

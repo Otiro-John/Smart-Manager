@@ -14,6 +14,7 @@ export type AnalyzePostRequestPostType =
 
 export const AnalyzePostRequestPostType = {
   text: "text",
+  image: "image",
   story: "story",
   carousel: "carousel",
   video: "video",
@@ -63,6 +64,7 @@ export type SavePostRequestPostType =
 
 export const SavePostRequestPostType = {
   text: "text",
+  image: "image",
   story: "story",
   carousel: "carousel",
   video: "video",
@@ -88,6 +90,7 @@ export type HistoricalPostPostType =
 
 export const HistoricalPostPostType = {
   text: "text",
+  image: "image",
   story: "story",
   carousel: "carousel",
   video: "video",
@@ -124,6 +127,7 @@ export type RewritePostRequestPostType =
 
 export const RewritePostRequestPostType = {
   text: "text",
+  image: "image",
   story: "story",
   carousel: "carousel",
   video: "video",
@@ -145,6 +149,7 @@ export type GenerateHookRequestPostType =
 
 export const GenerateHookRequestPostType = {
   text: "text",
+  image: "image",
   story: "story",
   carousel: "carousel",
   video: "video",

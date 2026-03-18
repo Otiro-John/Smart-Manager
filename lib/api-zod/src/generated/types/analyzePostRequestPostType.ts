@@ -11,6 +11,7 @@ export type AnalyzePostRequestPostType =
 
 export const AnalyzePostRequestPostType = {
   text: "text",
+  image: "image",
   story: "story",
   carousel: "carousel",
   video: "video",
