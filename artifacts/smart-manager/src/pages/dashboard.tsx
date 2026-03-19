@@ -11,7 +11,7 @@ import { useToast } from "@/hooks/use-toast";
 import { FacebookPreview } from "@/components/facebook-preview";
 import { RadialProgress } from "@/components/ui/radial-progress";
 import { Progress } from "@/components/ui/progress";
-import { Sparkles, Save, ChevronRight, BarChart3, Target, ArrowUpRight, Zap, Eye, CheckCircle2 } from "lucide-react";
+import { Sparkles, Save, ChevronRight, BarChart3, Target, ArrowUpRight, Zap, Eye, CheckCircle2, Share2 } from "lucide-react";
 import { cn, getScoreColor, getScoreBorderColor, getScoreBgColor, getScoreLabel } from "@/lib/utils";
 
 export default function Dashboard() {
