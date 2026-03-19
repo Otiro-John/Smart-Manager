@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   useAnalyzePost,
@@ -20,6 +20,7 @@ import {
   Sparkles, Save, Target, ArrowUpRight, Zap, Eye,
   CheckCircle2, Share2, Users, Lightbulb, Dna, TrendingUp,
   MessageCircle, Heart, BarChart3, ChevronDown, ChevronUp,
+  ImagePlus, X, Link,
 } from "lucide-react";
 import { cn, getScoreBorderColor, getScoreBgColor, getScoreLabel } from "@/lib/utils";
 
@@ -207,6 +208,44 @@ export default function Dashboard() {
   const [hasMedia, setHasMedia] = useState(false);
   const [niche, setNiche] = useState("");
 
+  // Image upload state (used when postType === "image")
+  const [imagePreviewUrl, setImagePreviewUrl] = useState<string>("");
+  const [imageUrlInput, setImageUrlInput] = useState("");
+  const [isDragging, setIsDragging] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handleImageFile = useCallback((file: File) => {
+    if (!file.type.startsWith("image/")) {
+      toast({ title: "Invalid file", description: "Please upload an image file.", variant: "destructive" });
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      setImagePreviewUrl(e.target?.result as string);
+      setImageUrlInput("");
+    };
+    reader.readAsDataURL(file);
+  }, [toast]);
+
+  const handleImageUrlApply = () => {
+    if (!imageUrlInput.trim()) return;
+    setImagePreviewUrl(imageUrlInput.trim());
+  };
+
+  const clearImage = () => {
+    setImagePreviewUrl("");
+    setImageUrlInput("");
+    if (fileInputRef.current) fileInputRef.current.value = "";
+  };
+
+  const handlePostTypeChange = (newType: AnalyzePostRequestPostType) => {
+    setPostType(newType);
+    if (newType !== "image") clearImage();
+    if (newType === "image" || newType === "carousel" || newType === "video") {
+      setHasMedia(true);
+    }
+  };
+
   const analyzeMutation = useAnalyzePost({
     mutation: {
       onError: (error: any) => {
@@ -283,7 +322,7 @@ export default function Dashboard() {
                     id="postType"
                     className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     value={postType}
-                    onChange={(e) => setPostType(e.target.value as AnalyzePostRequestPostType)}
+                    onChange={(e) => handlePostTypeChange(e.target.value as AnalyzePostRequestPostType)}
                   >
                     <option value="text">Text Only</option>
                     <option value="image">Text + Image</option>
@@ -298,13 +337,102 @@ export default function Dashboard() {
                 </div>
               </div>
 
-              <div className="flex items-center justify-between p-3 rounded-lg border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50">
-                <div>
-                  <Label htmlFor="hasMedia" className="text-base cursor-pointer">Include Media?</Label>
-                  <p className="text-xs text-slate-500">Does this post have an image or video?</p>
+              {/* Image upload zone — only for Text + Image */}
+              <AnimatePresence>
+                {postType === "image" && (
+                  <motion.div
+                    key="image-upload"
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: "auto" }}
+                    exit={{ opacity: 0, height: 0 }}
+                    className="overflow-hidden"
+                  >
+                    <div className="space-y-2">
+                      <Label className="flex items-center gap-1.5">
+                        <ImagePlus className="w-4 h-4 text-primary" /> Post Image
+                      </Label>
+
+                      {imagePreviewUrl ? (
+                        /* Image preview */
+                        <div className="relative rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700">
+                          <img src={imagePreviewUrl} alt="Post image" className="w-full max-h-56 object-cover" />
+                          <button
+                            onClick={clearImage}
+                            className="absolute top-2 right-2 bg-black/60 hover:bg-black/80 text-white rounded-full p-1.5 transition-colors"
+                          >
+                            <X className="w-4 h-4" />
+                          </button>
+                        </div>
+                      ) : (
+                        /* Drop zone */
+                        <div
+                          onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
+                          onDragLeave={() => setIsDragging(false)}
+                          onDrop={(e) => {
+                            e.preventDefault();
+                            setIsDragging(false);
+                            const file = e.dataTransfer.files?.[0];
+                            if (file) handleImageFile(file);
+                          }}
+                          onClick={() => fileInputRef.current?.click()}
+                          className={cn(
+                            "border-2 border-dashed rounded-xl p-6 text-center cursor-pointer transition-colors",
+                            isDragging
+                              ? "border-primary bg-primary/5"
+                              : "border-slate-200 dark:border-slate-700 hover:border-primary/50 hover:bg-slate-50 dark:hover:bg-slate-800/40"
+                          )}
+                        >
+                          <ImagePlus className="w-8 h-8 mx-auto mb-2 text-slate-400" />
+                          <p className="text-sm font-medium text-slate-600 dark:text-slate-300">
+                            Drop image here or <span className="text-primary underline">browse</span>
+                          </p>
+                          <p className="text-xs text-slate-400 mt-1">JPG, PNG, GIF, WebP</p>
+                          <input
+                            ref={fileInputRef}
+                            type="file"
+                            accept="image/*"
+                            className="hidden"
+                            onChange={(e) => {
+                              const file = e.target.files?.[0];
+                              if (file) handleImageFile(file);
+                            }}
+                          />
+                        </div>
+                      )}
+
+                      {/* URL input as alternative */}
+                      {!imagePreviewUrl && (
+                        <div className="flex gap-2">
+                          <div className="relative flex-1">
+                            <Link className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400" />
+                            <Input
+                              placeholder="…or paste an image URL"
+                              className="pl-8 text-sm"
+                              value={imageUrlInput}
+                              onChange={(e) => setImageUrlInput(e.target.value)}
+                              onKeyDown={(e) => e.key === "Enter" && handleImageUrlApply()}
+                            />
+                          </div>
+                          <Button size="sm" variant="outline" onClick={handleImageUrlApply} disabled={!imageUrlInput.trim()}>
+                            Use URL
+                          </Button>
+                        </div>
+                      )}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+
+              {/* "Include Media?" toggle — hidden for image/carousel/video (auto-set) */}
+              {postType === "text" || postType === "story" ? (
+                <div className="flex items-center justify-between p-3 rounded-lg border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50">
+                  <div>
+                    <Label htmlFor="hasMedia" className="text-base cursor-pointer">Include Media?</Label>
+                    <p className="text-xs text-slate-500">Does this post have an image or video?</p>
+                  </div>
+                  <Switch id="hasMedia" checked={hasMedia} onCheckedChange={setHasMedia} />
                 </div>
-                <Switch id="hasMedia" checked={hasMedia} onCheckedChange={setHasMedia} />
-              </div>
+              ) : null}
 
               <Button
                 onClick={handleAnalyze}
@@ -325,7 +453,7 @@ export default function Dashboard() {
               <p className="text-sm font-semibold text-slate-600 dark:text-slate-400 mb-3 flex items-center gap-2">
                 <Eye className="w-4 h-4" /> Live Preview
               </p>
-              <FacebookPreview content={content} hasMedia={hasMedia} />
+              <FacebookPreview content={content} hasMedia={hasMedia} imageSrc={imagePreviewUrl || undefined} />
             </div>
           )}
         </div>
@@ -461,7 +589,7 @@ export default function Dashboard() {
                   <p className="text-sm font-semibold text-slate-600 dark:text-slate-400 mb-3 flex items-center gap-2">
                     <Eye className="w-4 h-4" /> Facebook Feed Preview
                   </p>
-                  <FacebookPreview content={content} hasMedia={hasMedia} />
+                  <FacebookPreview content={content} hasMedia={hasMedia} imageSrc={imagePreviewUrl || undefined} />
                 </div>
 
               </motion.div>

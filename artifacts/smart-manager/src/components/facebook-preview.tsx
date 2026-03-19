@@ -7,28 +7,41 @@ interface FacebookPreviewProps {
   authorName?: string;
   timeAgo?: Date | string;
   hasMedia?: boolean;
+  imageSrc?: string;
   className?: string;
 }
 
-export function FacebookPreview({ 
-  content, 
-  authorName = "Your Page Name", 
+export function FacebookPreview({
+  content,
+  authorName = "Your Page Name",
   timeAgo = new Date(),
   hasMedia = false,
-  className 
+  imageSrc,
+  className,
 }: FacebookPreviewProps) {
-  
-  const formattedTime = typeof timeAgo === 'string' ? timeAgo : formatDistanceToNow(timeAgo, { addSuffix: true });
-  
+  const formattedTime =
+    typeof timeAgo === "string"
+      ? timeAgo
+      : formatDistanceToNow(timeAgo, { addSuffix: true });
+
   return (
-    <div className={cn("bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm max-w-lg mx-auto w-full", className)}>
+    <div
+      className={cn(
+        "bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm max-w-lg mx-auto w-full",
+        className
+      )}
+    >
       {/* Header */}
       <div className="p-4 flex items-center gap-3">
         <div className="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center flex-shrink-0">
-          <span className="text-white font-bold text-sm">{authorName.charAt(0)}</span>
+          <span className="text-white font-bold text-sm">
+            {authorName.charAt(0)}
+          </span>
         </div>
         <div className="flex flex-col">
-          <span className="font-bold text-slate-900 text-[15px] hover:underline cursor-pointer leading-tight">{authorName}</span>
+          <span className="font-bold text-slate-900 text-[15px] hover:underline cursor-pointer leading-tight">
+            {authorName}
+          </span>
           <div className="flex items-center text-[13px] text-slate-500 gap-1">
             <span>{formattedTime}</span>
             <span>·</span>
@@ -43,9 +56,9 @@ export function FacebookPreview({
       {/* Content */}
       <div className="px-4 pb-3">
         {content ? (
-           <p className="text-[15px] text-slate-900 whitespace-pre-wrap leading-snug">
-             {content}
-           </p>
+          <p className="text-[15px] text-slate-900 whitespace-pre-wrap leading-snug">
+            {content}
+          </p>
         ) : (
           <div className="space-y-2">
             <div className="h-4 bg-slate-100 rounded w-3/4"></div>
@@ -55,15 +68,25 @@ export function FacebookPreview({
         )}
       </div>
 
-      {/* Media Placeholder */}
-      {hasMedia && (
-        <div className="w-full bg-slate-100 aspect-[4/3] flex flex-col items-center justify-center text-slate-400 border-y border-slate-200">
-          <ImageIcon className="w-12 h-12 mb-2 opacity-50" />
-          <span className="text-sm font-medium">Media Attachment Preview</span>
+      {/* Media */}
+      {(hasMedia || imageSrc) && (
+        <div className="w-full border-y border-slate-200">
+          {imageSrc ? (
+            <img
+              src={imageSrc}
+              alt="Post attachment"
+              className="w-full object-cover max-h-80"
+            />
+          ) : (
+            <div className="w-full bg-slate-100 aspect-[4/3] flex flex-col items-center justify-center text-slate-400">
+              <ImageIcon className="w-12 h-12 mb-2 opacity-50" />
+              <span className="text-sm font-medium">Media Attachment Preview</span>
+            </div>
+          )}
         </div>
       )}
 
-      {/* Stats Summary (Fake) */}
+      {/* Stats */}
       <div className="px-4 py-2 flex items-center justify-between text-slate-500 text-[13px] border-b border-slate-200">
         <div className="flex items-center gap-1">
           <div className="flex -space-x-1">
@@ -98,7 +121,6 @@ export function FacebookPreview({
   );
 }
 
-// Inline MessageSquare because it wasn't imported from lucide-react initially
 function MessageSquareIcon(props: any) {
   return (
     <svg
