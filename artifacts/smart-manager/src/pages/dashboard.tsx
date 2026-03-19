@@ -112,6 +112,7 @@ export default function Dashboard() {
                     onChange={(e) => setPostType(e.target.value as AnalyzePostRequestPostType)}
                   >
                     <option value="text">Text Only</option>
+                    <option value="image">Text + Image</option>
                     <option value="story">Story</option>
                     <option value="carousel">Carousel</option>
                     <option value="video">Video</option>
