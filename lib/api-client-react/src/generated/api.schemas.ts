@@ -40,6 +40,24 @@ export const PostAnalysisResultPerformancePrediction = {
   weak: "weak",
 } as const;
 
+export interface AudienceTierSimulation {
+  tier: string;
+  followers: number;
+  estimatedReach: number;
+  estimatedLikes: number;
+  estimatedComments: number;
+  estimatedShares: number;
+  estimatedEngagementRate: number;
+  reachPercentage: number;
+}
+
+export interface PostDNA {
+  contentType: string;
+  primaryEmotion: string;
+  contentStyle: string;
+  toneLabel: string;
+}
+
 export interface PostAnalysisResult {
   hookStrength: number;
   emotionalImpact: number;
@@ -57,6 +75,11 @@ export interface PostAnalysisResult {
   spiritualImpactScore: number;
   suggestions: string[];
   strengths: string[];
+  /** Deep analytical insights about the post */
+  insights: string[];
+  /** Estimated performance across 5 audience tiers */
+  audienceSimulation: AudienceTierSimulation[];
+  postDNA: PostDNA;
 }
 
 export type SavePostRequestPostType =

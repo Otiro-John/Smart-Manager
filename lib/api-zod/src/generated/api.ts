@@ -49,6 +49,29 @@ export const AnalyzePostResponse = zod.object({
   spiritualImpactScore: zod.number(),
   suggestions: zod.array(zod.string()),
   strengths: zod.array(zod.string()),
+  insights: zod
+    .array(zod.string())
+    .describe("Deep analytical insights about the post"),
+  audienceSimulation: zod
+    .array(
+      zod.object({
+        tier: zod.string(),
+        followers: zod.number(),
+        estimatedReach: zod.number(),
+        estimatedLikes: zod.number(),
+        estimatedComments: zod.number(),
+        estimatedShares: zod.number(),
+        estimatedEngagementRate: zod.number(),
+        reachPercentage: zod.number(),
+      }),
+    )
+    .describe("Estimated performance across 5 audience tiers"),
+  postDNA: zod.object({
+    contentType: zod.string(),
+    primaryEmotion: zod.string(),
+    contentStyle: zod.string(),
+    toneLabel: zod.string(),
+  }),
 });
 
 /**
@@ -83,6 +106,29 @@ export const GetPostHistoryResponseItem = zod.object({
     spiritualImpactScore: zod.number(),
     suggestions: zod.array(zod.string()),
     strengths: zod.array(zod.string()),
+    insights: zod
+      .array(zod.string())
+      .describe("Deep analytical insights about the post"),
+    audienceSimulation: zod
+      .array(
+        zod.object({
+          tier: zod.string(),
+          followers: zod.number(),
+          estimatedReach: zod.number(),
+          estimatedLikes: zod.number(),
+          estimatedComments: zod.number(),
+          estimatedShares: zod.number(),
+          estimatedEngagementRate: zod.number(),
+          reachPercentage: zod.number(),
+        }),
+      )
+      .describe("Estimated performance across 5 audience tiers"),
+    postDNA: zod.object({
+      contentType: zod.string(),
+      primaryEmotion: zod.string(),
+      contentStyle: zod.string(),
+      toneLabel: zod.string(),
+    }),
   }),
   createdAt: zod.date(),
 });
@@ -111,6 +157,29 @@ export const SavePostResultBody = zod.object({
     spiritualImpactScore: zod.number(),
     suggestions: zod.array(zod.string()),
     strengths: zod.array(zod.string()),
+    insights: zod
+      .array(zod.string())
+      .describe("Deep analytical insights about the post"),
+    audienceSimulation: zod
+      .array(
+        zod.object({
+          tier: zod.string(),
+          followers: zod.number(),
+          estimatedReach: zod.number(),
+          estimatedLikes: zod.number(),
+          estimatedComments: zod.number(),
+          estimatedShares: zod.number(),
+          estimatedEngagementRate: zod.number(),
+          reachPercentage: zod.number(),
+        }),
+      )
+      .describe("Estimated performance across 5 audience tiers"),
+    postDNA: zod.object({
+      contentType: zod.string(),
+      primaryEmotion: zod.string(),
+      contentStyle: zod.string(),
+      toneLabel: zod.string(),
+    }),
   }),
   title: zod.string().optional(),
 });
@@ -159,6 +228,29 @@ export const UpdateActualPerformanceResponse = zod.object({
     spiritualImpactScore: zod.number(),
     suggestions: zod.array(zod.string()),
     strengths: zod.array(zod.string()),
+    insights: zod
+      .array(zod.string())
+      .describe("Deep analytical insights about the post"),
+    audienceSimulation: zod
+      .array(
+        zod.object({
+          tier: zod.string(),
+          followers: zod.number(),
+          estimatedReach: zod.number(),
+          estimatedLikes: zod.number(),
+          estimatedComments: zod.number(),
+          estimatedShares: zod.number(),
+          estimatedEngagementRate: zod.number(),
+          reachPercentage: zod.number(),
+        }),
+      )
+      .describe("Estimated performance across 5 audience tiers"),
+    postDNA: zod.object({
+      contentType: zod.string(),
+      primaryEmotion: zod.string(),
+      contentStyle: zod.string(),
+      toneLabel: zod.string(),
+    }),
   }),
   createdAt: zod.date(),
 });
@@ -194,6 +286,29 @@ export const RewritePostBody = zod.object({
       spiritualImpactScore: zod.number(),
       suggestions: zod.array(zod.string()),
       strengths: zod.array(zod.string()),
+      insights: zod
+        .array(zod.string())
+        .describe("Deep analytical insights about the post"),
+      audienceSimulation: zod
+        .array(
+          zod.object({
+            tier: zod.string(),
+            followers: zod.number(),
+            estimatedReach: zod.number(),
+            estimatedLikes: zod.number(),
+            estimatedComments: zod.number(),
+            estimatedShares: zod.number(),
+            estimatedEngagementRate: zod.number(),
+            reachPercentage: zod.number(),
+          }),
+        )
+        .describe("Estimated performance across 5 audience tiers"),
+      postDNA: zod.object({
+        contentType: zod.string(),
+        primaryEmotion: zod.string(),
+        contentStyle: zod.string(),
+        toneLabel: zod.string(),
+      }),
     })
     .optional(),
 });
@@ -266,6 +381,29 @@ export const ComparePostsResponse = zod.object({
     spiritualImpactScore: zod.number(),
     suggestions: zod.array(zod.string()),
     strengths: zod.array(zod.string()),
+    insights: zod
+      .array(zod.string())
+      .describe("Deep analytical insights about the post"),
+    audienceSimulation: zod
+      .array(
+        zod.object({
+          tier: zod.string(),
+          followers: zod.number(),
+          estimatedReach: zod.number(),
+          estimatedLikes: zod.number(),
+          estimatedComments: zod.number(),
+          estimatedShares: zod.number(),
+          estimatedEngagementRate: zod.number(),
+          reachPercentage: zod.number(),
+        }),
+      )
+      .describe("Estimated performance across 5 audience tiers"),
+    postDNA: zod.object({
+      contentType: zod.string(),
+      primaryEmotion: zod.string(),
+      contentStyle: zod.string(),
+      toneLabel: zod.string(),
+    }),
   }),
   resultB: zod.object({
     hookStrength: zod.number(),
@@ -284,6 +422,29 @@ export const ComparePostsResponse = zod.object({
     spiritualImpactScore: zod.number(),
     suggestions: zod.array(zod.string()),
     strengths: zod.array(zod.string()),
+    insights: zod
+      .array(zod.string())
+      .describe("Deep analytical insights about the post"),
+    audienceSimulation: zod
+      .array(
+        zod.object({
+          tier: zod.string(),
+          followers: zod.number(),
+          estimatedReach: zod.number(),
+          estimatedLikes: zod.number(),
+          estimatedComments: zod.number(),
+          estimatedShares: zod.number(),
+          estimatedEngagementRate: zod.number(),
+          reachPercentage: zod.number(),
+        }),
+      )
+      .describe("Estimated performance across 5 audience tiers"),
+    postDNA: zod.object({
+      contentType: zod.string(),
+      primaryEmotion: zod.string(),
+      contentStyle: zod.string(),
+      toneLabel: zod.string(),
+    }),
   }),
   winner: zod.enum(["A", "B", "tie"]),
   winnerReason: zod.string(),

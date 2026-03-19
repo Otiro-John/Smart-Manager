@@ -244,6 +244,18 @@ components:
           type: array
           items:
             type: string
+        insights:
+          type: array
+          items:
+            type: string
+          description: Deep analytical insights about the post
+        audienceSimulation:
+          type: array
+          items:
+            $ref: "#/components/schemas/AudienceTierSimulation"
+          description: Estimated performance across 5 audience tiers
+        postDNA:
+          $ref: "#/components/schemas/PostDNA"
       required:
         - hookStrength
         - emotionalImpact
@@ -261,6 +273,9 @@ components:
         - spiritualImpactScore
         - suggestions
         - strengths
+        - insights
+        - audienceSimulation
+        - postDNA
 
     SavePostRequest:
       type: object
@@ -418,3 +433,49 @@ components:
         - resultB
         - winner
         - winnerReason
+
+    AudienceTierSimulation:
+      type: object
+      properties:
+        tier:
+          type: string
+        followers:
+          type: integer
+        estimatedReach:
+          type: integer
+        estimatedLikes:
+          type: integer
+        estimatedComments:
+          type: integer
+        estimatedShares:
+          type: integer
+        estimatedEngagementRate:
+          type: number
+        reachPercentage:
+          type: number
+      required:
+        - tier
+        - followers
+        - estimatedReach
+        - estimatedLikes
+        - estimatedComments
+        - estimatedShares
+        - estimatedEngagementRate
+        - reachPercentage
+
+    PostDNA:
+      type: object
+      properties:
+        contentType:
+          type: string
+        primaryEmotion:
+          type: string
+        contentStyle:
+          type: string
+        toneLabel:
+          type: string
+      required:
+        - contentType
+        - primaryEmotion
+        - contentStyle
+        - toneLabel

@@ -9,6 +9,7 @@
 export * from "./actualPerformanceUpdate";
 export * from "./analyzePostRequest";
 export * from "./analyzePostRequestPostType";
+export * from "./audienceTierSimulation";
 export * from "./comparePostsRequest";
 export * from "./comparePostsResult";
 export * from "./comparePostsResultWinner";
@@ -21,6 +22,7 @@ export * from "./historicalPostPerformancePrediction";
 export * from "./historicalPostPostType";
 export * from "./postAnalysisResult";
 export * from "./postAnalysisResultPerformancePrediction";
+export * from "./postDNA";
 export * from "./rewritePostRequest";
 export * from "./rewritePostRequestPostType";
 export * from "./rewritePostResult";

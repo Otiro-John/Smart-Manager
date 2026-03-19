@@ -5,7 +5,9 @@
  * Smart Manager - Facebook Post Performance Analyzer API
  * OpenAPI spec version: 0.1.0
  */
+import type { AudienceTierSimulation } from "./audienceTierSimulation";
 import type { PostAnalysisResultPerformancePrediction } from "./postAnalysisResultPerformancePrediction";
+import type { PostDNA } from "./postDNA";
 
 export interface PostAnalysisResult {
   hookStrength: number;
@@ -24,4 +26,9 @@ export interface PostAnalysisResult {
   spiritualImpactScore: number;
   suggestions: string[];
   strengths: string[];
+  /** Deep analytical insights about the post */
+  insights: string[];
+  /** Estimated performance across 5 audience tiers */
+  audienceSimulation: AudienceTierSimulation[];
+  postDNA: PostDNA;
 }
